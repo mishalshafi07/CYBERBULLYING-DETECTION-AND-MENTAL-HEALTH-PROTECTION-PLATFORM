@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>API Model Diagnostics</h1>
+    <div id="results">Testing connection...</div>
+    <script>
+        const API_KEY = "AIzaSyC-FJJzt5m4_d30kFUm8-MrpOyRb6-vmcQ";
+        fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`)
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('results').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            })
+            .catch(e => {
+                document.getElementById('results').innerText = 'Error: ' + e.message;
+            });
+    </script>
+</body>
+</html>

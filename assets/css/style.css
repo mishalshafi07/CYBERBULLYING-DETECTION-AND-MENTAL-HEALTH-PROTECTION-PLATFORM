@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --cyber-black: #020205;
+    --neon-blue: #00f2ff;
+    --neon-pink: #ff00ff;
+    --neon-purple: #7000ff;
+    --bg-glow: radial-gradient(circle at center, rgba(112, 0, 255, 0.05) 0%, transparent 70%);
+    --neon-shadow-blue: 0 0 10px rgba(0, 242, 255, 0.5), 0 0 20px rgba(0, 242, 255, 0.2);
+    --neon-shadow-pink: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--cyber-black);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-image: var(--bg-glow), 
+        linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+    background-size: cover, 40px 40px, 40px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cyber-header {
+    background: rgba(0,0,0,0.8);
+    border-bottom: 2px solid var(--neon-blue);
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+}
+
+.logo-cyber {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--neon-blue);
+    text-shadow: var(--neon-shadow-blue);
+    letter-spacing: 2px;
+}
+
+/* Grid Framework */
+.cyber-grid-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 320px;
+    gap: 2rem;
+    padding: 2.5rem 5%;
+    flex: 1;
+}
+
+.cyber-panel {
+    background: rgba(10, 10, 20, 0.8);
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.cyber-panel::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 20px; height: 20px;
+    border-top: 2px solid var(--neon-blue);
+    border-left: 2px solid var(--neon-blue);
+}
+
+/* HUD Components */
+.hud-card {
+    background: rgba(0, 242, 255, 0.03);
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--neon-blue);
+    box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.05);
+}
+
+.hud-card.pink {
+    border-left-color: var(--neon-pink);
+}
+
+.mono { font-family: 'Share Tech Mono', monospace; color: var(--neon-blue); text-transform: uppercase; }
+
+/* Action Buttons */
+.btn-neon {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 1.2rem 2.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.btn-neon:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: var(--neon-shadow-blue);
+}
+
+.btn-neon.pink {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+}
+
+.btn-neon.pink:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: var(--neon-shadow-pink);
+}
+
+/* Forms */
+.cyber-auth-box {
+    background: rgba(0,0,0,0.9);
+    border: 2px solid var(--neon-blue);
+    padding: 3rem;
+    box-shadow: var(--neon-shadow-blue);
+    position: relative;
+}
+
+.cyber-auth-box::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--neon-blue);
+    animation: scanLine 4s linear infinite;
+}
+
+@keyframes scanLine {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+.cyber-input-field {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--neon-purple);
+    padding: 1rem;
+    color: var(--neon-blue);
+    font-family: 'Share Tech Mono';
+    margin-bottom: 2rem;
+    outline: none;
+}
+
+.cyber-input-field:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Footer Readout */
+.cyber-readout {
+    padding: 1rem 5%;
+    border-top: 1px solid rgba(0, 242, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono';
+    font-size: 0.7rem;
+    color: #444;
+}
