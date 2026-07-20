@@ -8,6 +8,7 @@ function env_value(string $key, ?string $default = null): ?string
 $config = [
     'db' => [
         'host' => env_value('DB_HOST', 'localhost'),
+        'port' => env_value('DB_PORT', '3306'),
         'name' => env_value('DB_NAME', 'cybershield_db'),
         'user' => env_value('DB_USER', 'root'),
         'pass' => env_value('DB_PASS', ''),
