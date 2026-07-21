@@ -1,21 +1,29 @@
 {
-  "functions": {
-    "api/app.py": {
-      "runtime": "@vercel/python"
-    },
-    "*.php": {
-      "runtime": "vercel-php@0.7.4"
-    },
-    "includes/*.php": {
-      "runtime": "vercel-php@0.7.4"
-    }
-  },
-  "rewrites": [
+  "builds": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/app.py"
+      "src": "api/app.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "*.php",
+      "use": "vercel-php@0.7.4"
+    },
+    {
+      "src": "includes/*.php",
+      "use": "vercel-php@0.7.4"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/app.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
     }
   ]
 }
+
 
 
